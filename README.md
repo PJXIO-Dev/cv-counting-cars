@@ -1,12 +1,22 @@
 # vehicle-counter
 
-A single-file YOLO + OpenCV line-crossing counter that draws blue detection boxes, a red counting line, a blue count text, and a Unicode © watermark using a TrueType font.
+A single-file YOLO + OpenCV line-crossing counter.
+
+
+![Demo Preview](https://www.dropbox.com/scl/fi/r64mak6g5kavbgdmn88na/counter-demo.gif?raw=1)
+
+
+
 
 ## Requirements
 - Python 3.11+
 - Poetry
 - OpenCV, Ultralytics YOLO, Pillow (installed by Poetry)
-
+- **YOLO model**  
+  Download a pretrained YOLOv8 model from the [Ultralytics Model Zoo](https://github.com/ultralytics/ultralytics#models)  
+  Example:
+  ```bash
+  wget https://github.com/ultralytics/assets/releases/download/v0.0.0/yolov8m.pt
 ## Setup
 ```bash
 poetry install
@@ -14,16 +24,13 @@ poetry install
 
 ## Run
 ```bash
-poetry run python counter_modular.py --weights ./yolov8m.pt --input ./detection-counter.mp4 --output ./detection-counter.out.mp4 --font-path "/System/Library/Fonts/Supplemental/Arial Unicode.ttf" --font-size 24 --line 300 400 1100 400
+poetry run python counter_modular.py 
 ```
 
 ## What it does
 - Loads YOLO weights and tracks objects with stable IDs.
 - Counts an object when its center moves across the configured line.
-- Renders the HUD:
-  - `Count: N` using `cv2.putText` in blue.
-  - `©msabbahi` rendered in-place with a TrueType font via PIL to support Unicode.
-  - Red counting line.
+
 
 ## CLI options
 - `--weights` path to YOLO weights.
@@ -35,5 +42,5 @@ poetry run python counter_modular.py --weights ./yolov8m.pt --input ./detection-
 - `--line X1 Y1 X2 Y2` counting line coordinates.
 - `--conf`, `--iou`, `--classes` forwarded to YOLO.
 
-## Notes
-Use a font that includes © glyphs (e.g., Arial Unicode, DejaVu Sans). If you see a missing-glyph rectangle, switch the `--font-path` to a font that supports it.
+## DEMO VIDEO
+**[Download MP4 video](https://www.dropbox.com/scl/fi/<MP4_FILE_ID>/detection-counter.mp4?dl=1)**
