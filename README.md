@@ -3,9 +3,7 @@
 A single-file YOLO + OpenCV line-crossing counter.
 
 
-![Demo Preview](https://www.dropbox.com/scl/fi/r64mak6g5kavbgdmn88na/counter-demo.gif?raw=1)
-
-
+![Demo Preview](https://dl.dropboxusercontent.com/scl/fi/r64mak6g5kavbgdmn88na/counter-demo.gif?rlkey=j6tlxycarlwwsg6rrcogy7odl)
 
 
 ## Requirements
@@ -37,8 +35,6 @@ poetry run python counter_modular.py
 - `--input` path to input video.
 - `--output` path to save processed video.
 - `--start-seconds` start offset in seconds.
-- `--font-path` TTF file to render the Unicode watermark.
-- `--font-size` font size for the watermark.
 - `--line X1 Y1 X2 Y2` counting line coordinates.
 - `--conf`, `--iou`, `--classes` forwarded to YOLO.
 
