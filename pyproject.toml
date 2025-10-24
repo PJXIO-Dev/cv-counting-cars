@@ -1,0 +1,32 @@
+[tool.poetry]
+name = "vehicle-counter"
+version = "0.1.0"
+description = "Line-crossing vehicle counter using YOLO + OpenCV"
+authors = ["msabbahi <mohannad.sabbahi@gmail.com>"]
+readme = "README.md"
+package-mode = false
+
+# No src/ packages — tell Poetry not to look for packages and include the single module file
+packages = []
+include = ["counter_modular.py"]
+
+[tool.poetry.dependencies]
+python = ">=3.10,<3.13"
+opencv-python = "^4.10.0"
+numpy = "^1.26.0"
+ultralytics = "^8.2.0"
+pillow = "^10.4.0"
+
+[tool.poetry.group.dev.dependencies]
+black = "^24.3.0"
+ruff = "^0.5.0"
+pytest = "^8.2.0"
+mypy = "^1.10.0"
+
+
+[tool.poetry.scripts]
+car-counter = "counter_modular:cli"
+
+[build-system]
+requires = ["poetry-core>=1.8.0"]
+build-backend = "poetry.core.masonry.api"
