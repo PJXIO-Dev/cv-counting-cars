@@ -62,3 +62,7 @@ poetry run pytest
 
 - A vehicle that is lost and found again on the way gets a new ID. It is still counted once if it crosses the line only once.
 - Put the line where vehicles are clearly visible, not far away where they are small or overlap.
+
+## License
+
+The code of this project has the [MIT License](LICENSE). It uses [Ultralytics YOLO](https://github.com/ultralytics/ultralytics), which has its own license (AGPL-3.0).
